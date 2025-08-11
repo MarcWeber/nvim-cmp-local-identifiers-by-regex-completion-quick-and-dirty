@@ -14,6 +14,9 @@ set(MY_VAR "value")
 set(PROJECT_NAME "MyProject")
 set(SOURCE_FILES main.c utils.c)
 
+add_executable(EXECUTABLE1 ex.c)
+add_library(LIB1 lib.c)
+
 if(MY_VAR)
   set(ANOTHER_VAR "test")
 endif()
@@ -24,6 +27,8 @@ function M:find_keywords(codeLines, word_before_cursor)
     ["set"] = "set%(([%w_]+)",  -- set() definitions
     ["variable"] = "%${([%w_]+)}",  -- ${VARIABLE} references
     ["if"] = "if%(([%w_]+)%)",  -- if(VARIABLE)
+    ["add_library"] = "add_library%(([%w_]+)",
+    ["add_executable"] = "add_executable%(([%w_]+)",
   }
   
   local result = {}
