@@ -68,8 +68,8 @@ function M:find_keywords(codeLines, word_before_cursor)
   return result
 end
 function M:complete(params, callback)
-  line = params.context.cursor.line
-  lines = vim.api.nvim_buf_get_lines(0, 0, line + 1, 0)
+  local line = params.context.cursor.line
+  local lines = vim.api.nvim_buf_get_lines(0, 0, line + 1, 0)
 
   local cursor = vim.api.nvim_win_get_cursor(0)
   local line = cursor[1] - 1

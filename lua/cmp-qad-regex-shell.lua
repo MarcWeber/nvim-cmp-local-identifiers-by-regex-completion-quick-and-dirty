@@ -59,9 +59,9 @@ function M:find_keywords(codeLines)
   return result
 end
 function M:complete(params, callback)
-  line = params.context.cursor.line
-  lines = vim.api.nvim_buf_get_lines(0, 0, line + 1, 0)
-  found = M:find_keywords(lines)
+  local line = params.context.cursor.line
+  local lines = vim.api.nvim_buf_get_lines(0, 0, line + 1, 0)
+  local found = M:find_keywords(lines)
   callback(found)
 end
 
