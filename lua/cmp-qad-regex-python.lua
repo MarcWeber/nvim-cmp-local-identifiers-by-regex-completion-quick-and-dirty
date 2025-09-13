@@ -68,9 +68,6 @@ function M:find_keywords(codeLines)
     end
   end
 
-  print(vim.inspect(init_args))
-
-
   local patterns = {
     ["for_x_in"] = "for%s+([%w_,%s]+)%s+in",
     ["assignment"] = "([%w_,%s]+)=%s*",
