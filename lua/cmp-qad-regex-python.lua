@@ -25,7 +25,8 @@ function M:find_keywords(codeLines)
   local ts = vim.treesitter
   local ts_type = require'cmp-qad-util'.treesitter_type()
   local in_dictionary = ts_type == "dictionary" or ts_type == "set"
-  local in_arguments = ts_type == "argument_list"
+  local in_arguments  = ts_type == "argument_list"
+  local in_parameters = ts_type == "parameters"
   local in_init_body = false
   local init_args = {}
 
@@ -101,6 +102,9 @@ function M:find_keywords(codeLines)
                 add("'" .. m .. "' : " .. m .. ',', "python_dict_key")
               end
               if in_arguments then
+                add(m .. " = " .. m .. ',', "python_arg_assignment")
+              end
+              if (patternDesc == "assignment" or patternDesc == "def") and in_parameters then
                 add(m .. " = " .. m .. ',', "python_arg_assignment")
               end
             end
