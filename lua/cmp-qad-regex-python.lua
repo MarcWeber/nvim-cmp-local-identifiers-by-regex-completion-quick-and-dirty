@@ -113,10 +113,12 @@ function M:find_keywords(codeLines)
       end
     end
 
-    for _, arg in ipairs(init_args) do
-      if not seen[arg] then
-        seen[arg] = true
-        add("self." .. arg .. " = " .. arg, "python_init_assignment")
+    if not in_arguments then
+      for _, arg in ipairs(init_args) do
+        if not seen[arg] then
+          seen[arg] = true
+          add("self." .. arg .. " = " .. arg, "python_init_assignment")
+        end
       end
     end
   end
