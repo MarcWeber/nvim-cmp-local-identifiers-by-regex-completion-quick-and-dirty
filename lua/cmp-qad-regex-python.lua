@@ -71,7 +71,7 @@ function M:find_keywords(codeLines)
 
   local patterns = {
     ["for_x_in"] = "for%s+([%w_,%s]+)%s+in",
-    ["assignment"] = "([%w_,%s]+)=%s*",
+    ["assignment"] = "([%w_,%s]+)[%w_,%s%[%]:]+=%s*",
     ["def"] = "def%s+([%w_]+)%(([%w_,:%s]+)%)",
     ["class"] = "class%s+([%w_]+)",
   }
