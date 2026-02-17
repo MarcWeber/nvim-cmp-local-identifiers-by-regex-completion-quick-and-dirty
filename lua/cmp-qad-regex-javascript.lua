@@ -1,7 +1,7 @@
 local M = {}
 function M:is_available()
   local ft = vim.bo.filetype
-  return ft == "javascript" or ft == 'javascript-react'
+  return ft == "javascript" or ft == 'javascriptreact'
 end
 function M:get_keyword_pattern()
   return [[\k\+]]

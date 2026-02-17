@@ -15,9 +15,10 @@ M.test_doc = [[
 
 function M:find_keywords(codeLines, word_before_cursor)
   local patterns = {
-    ["function_name_and_args"] = "function%s+([%w_.:]+)%s*%(([^)]+)%)",
+    -- Matches "function name(args)" OR "function(args)"
+    ["function_args"] = "function[%s%w_.:]*%(([^)]+)%)",
     ["local_var"] = "local%s+([%w_]+)%s*=",
-    ["for_assign"] = "for%s*([%w_]+),%s*([%w_]+)%s*in"
+    ["for_assign"] = "for%s*([%w_]+),?%s*([%w_]*)%s*in"
   }
   local result = {}
   local seen = {}

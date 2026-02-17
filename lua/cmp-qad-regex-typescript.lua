@@ -2,7 +2,7 @@ local M = {}
 
 function M:is_available()
   local ft = vim.bo.filetype
-  return ft == "typescript" or ft == "typescript-react"
+  return ft == "typescript" or ft == "typescriptreact"
 end
 
 function M:get_keyword_pattern()
