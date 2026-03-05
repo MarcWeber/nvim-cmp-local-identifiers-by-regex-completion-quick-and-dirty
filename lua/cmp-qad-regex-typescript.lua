@@ -16,7 +16,7 @@ function M:find_keywords(codeLines, word_before_cursor)
   local patterns = {
     ["const_let_var"] = "[const|let|var]%s+([^=;]+)",
     ["type_decl"]     = "type%s+([%w_$]+)",
-    ["lambda_args"]   = "%(([^%)]+)%)%s*=>",
+    ["lambda_args"]   = "%(([^%)]+)%).*=>",
     ["function_args"] = "function%s*[%w_$]*%(([^%)]+)%)",
     ["for_loop"]      = "for%s*%(%s*[const|let|var]%s+([^%)%]}]+)%)",
     ["import_stmt"]   = "import%s+(.*)%sfrom",
@@ -26,7 +26,8 @@ function M:find_keywords(codeLines, word_before_cursor)
   local ignore_list = {
     ["const"] = true, ["let"] = true, ["var"] = true, 
     ["of"] = true, ["in"] = true, ["as"] = true, 
-    ["import"] = true, ["from"] = true, ["type"] = true,
+    ["import"] = true, ["from"] = true, 
+    -- ["type"] = true,
     ["any"] = true, ["number"] = true, ["string"] = true, ["boolean"] = true,
     ["Array"] = true, ["default"] = true, ["*"] = true
   }
