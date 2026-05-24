@@ -1,9 +1,9 @@
-require'nvim-treesitter.configs'.setup {
-  ensure_installed = "all",
-  highlight = {
-    enable = true,
-  },
-}
+-- require'nvim-treesitter.configs'.setup {
+--   ensure_installed = "all",
+--   highlight = {
+--     enable = true,
+--   },
+-- }
 
 -- Define the Treesitter queries
 local query_php_array = [[
