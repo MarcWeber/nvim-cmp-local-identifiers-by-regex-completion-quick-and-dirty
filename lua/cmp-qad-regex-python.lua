@@ -83,6 +83,7 @@ function M:find_keywords(codeLines)
     -- Matches: def func(arg1: list[int], arg2):
     ["def"] = "def%s+([%w_]+)%(([^%)]+)%)",
     ["class"] = "class%s+([%w_]+)",
+    ["as"] = "as%s+([%w_]+)",
   }
   local result = {}
   local seen = {}
