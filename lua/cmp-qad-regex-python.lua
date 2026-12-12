@@ -81,7 +81,7 @@ function M:find_keywords(codeLines)
     -- Matches: var = ..., var: type = ...
     ["assignment"] = "([^=:]+)[%s%w%[%]:]*=%s*",
     -- Matches: def func(arg1: list[int], arg2):
-    ["def"] = "def%s+([%w_]+)%(([^%)]+)%)",
+    ["def"] = "def%s+([%w_]+)%(([^%)]*)%)",
     ["class"] = "class%s+([%w_]+)",
     ["as"] = "as%s+([%w_]+)",
   }

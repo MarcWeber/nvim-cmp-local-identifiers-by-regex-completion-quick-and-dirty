@@ -60,10 +60,13 @@ ROADMAP
 =======
 [ ] add test suite and extract the sample files into files so that testing is easier
 
-
 IDEAS FOR FUTURE
 =================
-Ues treesitter instead?
+Intergate with cmp-buffer or such to keep data in cache line ?
+completing ap.add_argument("--test-cached", choices=[ -> test_cached
+probaly should be a pyright fix
+
+Use treesitter instead?
   Eg see https://github.com/ray-x/cmp-treesitter
   See https://github.com/ray-x/cmp-treesitter/issues/14
   Preserving order is missing to get same usefulness
